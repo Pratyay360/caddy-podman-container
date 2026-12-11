@@ -25,9 +25,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - containerfile: ./Containerfile.cloudflare
+          - containerfiles: ./Containerfile.cloudflare
             image_name: caddy-podman-cloudflare
-          - containerfile: ./Containerfile
+          - containerfiles: ./Containerfile
             image_name: caddy-podman
 
     steps:
@@ -41,6 +41,7 @@ jobs:
         id: build
         with:
           image: pratyay360/${{ matrix.image_name }}
+          containerfiles: ${{ matrix.containerfiles }}
           tags: |
             latest
             ${{ github.sha }}
